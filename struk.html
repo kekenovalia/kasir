@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir - Bongsor Juice</title>
+    <link rel="stylesheet" type="text/css" href="struk.css">
+</head>
+<body>
+
+    <div class="container">
+       
+    <!-- Container Utama 3 Kolom menggunakan CSS Grid (Modul 7) -->
+    <div class="main-container">
+
+        <!-- 1. SIDEBAR KIRI -->
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li>
+                    <a href="beranda.html" class="nav-item active">
+                        <span class="nav-icon">📋</span>
+                        <span>Menu</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="laporan.html" class="nav-item">
+                        <span class="nav-icon">🕒</span>
+                        <span>Laporan Penjualan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profil.html" class="nav-item">
+                        <span class="nav-icon">👤</span>
+                        <span>Profil</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- KONTEN TENGAH -->
+        <div class="main-content">
+            <div class="header-top">
+                <h1>Hi, Ana</h1>
+                <div class="user-avatar">👤</div>
+            </div>
+
+            <!-- Kolom Pencarian (Statis sesuai gambar) -->
+            <div class="search-box">
+                <input type="text" placeholder="Cari">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <!-- Banner Buah -->
+            <div class="banner">
+                <img src="background.jpeg" alt="Banner Buah Bongsor Juice">
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="kategori-list">
+                <div class="kategori-card active">
+                    <div class="kat-icon">🥤</div>
+                    <span>Semua</span>
+                </div>
+                <div class="kategori-card">
+                    <div class="kat-icon">🥛</div>
+                    <span>Original</span>
+                </div>
+                <div class="kategori-card">
+                    <div class="kat-icon">🍹</div>
+                    <span>Poligami</span>
+                </div>
+            </div>
+
+            <!-- Daftar Kartu Produk (Akan diisi otomatis dari script.js) -->
+            <div class="produk-grid" id="daftar-produk"></div>
+        </div>
+
+        <!-- PANEL STRUK KANAN (Data Mati / Tidak Bisa Diubah) -->
+        <div class="right-panel">
+            <div class="struk-kertas">
+                <div class="struk-header">
+                    <h2>Bongsor Juice</h2>
+                    <p>Juice Porsi Bongsor<br>Terenak, Terkental &amp; Termurah</p>
+                </div>
+
+                <table class="struk-info">
+                    <tr>
+                        <td>Nama</td>
+                        <td>: Nama Pembeli</td>
+                    </tr>
+                    <tr>
+                        <td>No Pesanan</td>
+                        <td>: 0001</td>
+                    </tr>
+                    <tr>
+                        <td>Tanggal</td>
+                        <td>: 20/09/2026</td>
+                    </tr>
+                    <tr>
+                        <td>Kasir</td>
+                        <td>: Nama Kasir</td>
+                    </tr>
+                </table>
+
+                <hr class="garis-struk">
+
+                <table class="struk-item">
+                    <tr>
+                        <td>
+                            <strong>Jus Jambu</strong><br>
+                            1 * 13.000
+                        </td>
+                        <td class="rata-kanan">Rp. 13.000</td>
+                    </tr>
+                </table>
+
+                <hr class="garis-struk garis-bawah">
+
+                <table class="struk-total">
+                    <tr>
+                        <td>Subtotal</td>
+                        <td class="rata-kanan">Rp. 13.000</td>
+                    </tr>
+                    <tr>
+                        <td>Bayar</td>
+                        <td class="rata-kanan">Rp. 13.000</td>
+                    </tr>
+                    <tr>
+                        <td>Kembali</td>
+                        <td class="rata-kanan">Rp. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0</td>
+                    </tr>
+                </table>
+
+                <div class="struk-footer">
+                    <p>TERIMAKASIH<br>ATAS KUNJUNGAN ANDA</p>
+                </div>
+            </div>
+
+            <!-- Tombol Bawah Struk -->
+            <div class="struk-buttons">
+                <button type="button" class="btn-aksi" onclick="aksiPrint()">Print</button>
+                <button type="button" class="btn-aksi" onclick="aksiSelesai()">Selesai</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="struk.js"></script>
+</body>
+</html>

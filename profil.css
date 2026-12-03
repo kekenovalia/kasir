@@ -1,0 +1,232 @@
+/* Reset dasar sesuai Modul 7 & 8 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Layout Utama menggunakan Flexbox (sesuai class di HTML: .main-container) */
+.main-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= 1. SIDEBAR KIRI ================= */
+.sidebar {
+    width: 210px;
+    background-color: #c8234a;
+    padding-top: 90px;
+}
+.nav-list {
+    list-style-type: none;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Menu Aktif (Latar Putih, Teks Hitam) */
+.nav-item.active {
+    background-color: #ffffff;
+    color: #111111;
+    font-weight: bold;
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+/* ===== KONTEN ===== */
+.konten {
+    flex: 1;
+    padding: 30px 30px 30px 20px;
+}
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+.kembali {
+    color: black;
+    text-decoration: none;
+    font-weight: normal;
+    margin-right: 10px;
+}
+.kartu {
+    display: flex;
+    align-items: center;
+    width: 510px;
+    height: 135px;
+    background-color: #ffe4e9;
+    border: 1px solid #555;
+    border-radius: 12px;
+    padding: 10px 25px 10px 50px;
+    margin-bottom: 15px;
+}
+/* Avatar dibuat dengan CSS */
+.avatar {
+    width: 96px;
+    height: 96px;
+    border: 8px solid black;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+}
+.kepala {
+    width: 36px;
+    height: 36px;
+    background-color: black;
+    border-radius: 50%;
+    margin-top: 12px;
+}
+.badan {
+    width: 70px;
+    height: 40px;
+    background-color: black;
+    border-radius: 35px 35px 0 0;
+    margin-top: 5px;
+}
+.info {
+    margin-left: 60px;
+}
+.info h2 {
+    font-size: 24px;
+}
+.info h3 {
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+.info.foto {
+    flex: 1;
+    align-self: flex-end;
+    text-align: right;
+}
+.link-btn {
+    background: none;
+    border: none;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.link-btn:hover {
+    color: #cc1a4a;
+}
+/* ===== FORM ===== */
+.form-profil {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+.isian-kolom {
+    width: 585px;
+}
+.isian {
+    display: flex;
+    align-items: center;
+    background-color: #d9d9d9;
+    border: 1px solid #555;
+    border-radius: 12px;
+    height: 60px;
+    padding: 0 15px;
+    margin-bottom: 12px;
+}
+.isian label {
+    font-weight: bold;
+    width: 95px;
+}
+.isian input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 16px;
+    outline: none;
+}
+.btn-selesai {
+    width: 197px;
+    padding: 3px;
+    background-color: #cc1a4a;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    border: 1px solid #555;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+.btn-keluar {
+    width: 25%;
+    padding: 5px;
+    margin-top: 30px;
+    background-color: #cc1a4a;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    border: 1px solid #555;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.btn-selesai:hover,
+.btn-keluar:hover {
+    background-color: #a3123a;
+}
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+    .jam {
+        margin-bottom: 5px;
+    }
+    .menu {
+        display: flex;
+    }
+    .menu li {
+        flex: 1;
+        text-align: center;
+    }
+     .kartu,
+    .isian-kolom {
+        width: 100%;
+    }
+    .form-profil {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .btn-selesai {
+        width: 100%;
+    }
+}
+@media screen and (max-width: 500px) {
+    .kartu {
+        padding: 10px 15px;
+    }
+    .info {
+        margin-left: 20px;
+    }
+    .info h2 {
+        font-size: 18px;
+    }
+    .info h3,
+    .link-btn {
+        font-size: 16px;
+    }
+}

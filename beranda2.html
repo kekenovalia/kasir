@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu POS - Kedai Jus Bongsor</title>
+    <!-- Menghubungkan External CSS (Modul 6) -->
+    <link rel="stylesheet" type="text/css" href="beranda2.css">
+</head>
+<body>
+
+    <!-- Container Utama 3 Kolom menggunakan CSS Grid (Modul 7) -->
+    <div class="main-container">
+
+        <!-- 1. SIDEBAR KIRI -->
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li>
+                    <a href="beranda.html" class="nav-item active">
+                        <span class="nav-icon">📋</span>
+                        <span>Menu</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="laporan.html" class="nav-item">
+                        <span class="nav-icon">🕒</span>
+                        <span>Laporan Penjualan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profil.html" class="nav-item">
+                        <span class="nav-icon">👤</span>
+                        <span>Profil</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 2. KONTEN TENGAH (Sapaan, Pencarian, Banner, Kategori, Katalog Jus) -->
+        <div class="content-area">
+            <!-- Header Sapaan & Ikon Profil -->
+            <div class="top-header">
+                <h1>Hi, Ana</h1>
+                <div class="profile-avatar">👤</div>
+            </div>
+
+            <!-- Kotak Pencarian -->
+            <div class="search-box">
+                <input type="text" id="inputCari" placeholder="Cari" oninput="cariMenu()">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <!-- Banner Buah -->
+            <div class="banner-box">
+                <img src="background.jpeg" alt="Banner Buah Segar">
+            </div>
+
+            <!-- Tombol Filter Kategori -->
+            <div class="category-row">
+                <button type="button" class="cat-btn active" id="btnSemua" onclick="filterKategori('Semua')">
+                    <span class="cat-icon">🥤</span>
+                    <span>Semua</span>
+                </button>
+                <button type="button" class="cat-btn" id="btnOriginal" onclick="filterKategori('Original')">
+                    <span class="cat-icon">🥛</span>
+                    <span>Original</span>
+                </button>
+                <button type="button" class="cat-btn" id="btnPoligami" onclick="filterKategori('Poligami')">
+                    <span class="cat-icon">🍹</span>
+                    <span>Poligami</span>
+                </button>
+            </div>
+
+            <!-- Daftar Kartu Menu Jus (Diisi otomatis oleh JavaScript DOM) -->
+            <div class="menu-grid" id="daftarMenu"></div>
+        </div>
+
+        <!-- 3. PANEL PESANAN KANAN -->
+        <div class="order-panel">
+            <!-- Daftar Item Pesanan (3 Slot Kotak Sesuai Desain) -->
+            <div class="cart-list" id="wadahPesanan">
+                <!-- Slot 1 (Terisi default Jus Jambu) -->
+                <div class="cart-card" id="slotPesanan1"></div>
+                <!-- Slot 2 (Kosong) -->
+                <div class="cart-card empty-slot" id="slotPesanan2"></div>
+                <!-- Slot 3 (Kosong) -->
+                <div class="cart-card empty-slot" id="slotPesanan3"></div>
+            </div>
+
+            <!-- Informasi Pelanggan & Transaksi -->
+            <div class="order-info-box">
+                <div class="info-row">
+                    <label>Nama : </label>
+                    <input type="text" id="namaPelanggan" placeholder="Masukkan Nama">
+                </div>
+                <div class="info-row">
+                    <span>No Pesanan : <b id="noPesanan">0001</b></span>
+                </div>
+                <div class="info-row date-row">
+                    <span>Tanggal : <b id="tanggalPesanan">20/09/2026</b></span>
+                    <span>📅</span>
+                </div>
+            </div>
+
+            <!-- Kotak Total Harga -->
+            <div class="total-box">
+                <span>Total :</span>
+                <span id="totalHarga">Rp. 13.000</span>
+            </div>
+
+            <!-- Pilihan Metode Pembayaran -->
+            <div class="payment-section">
+                <p>Metode :</p>
+                <div class="payment-options">
+                    <button type="button" class="pay-btn active" id="btnTunai" onclick="pilihMetode('Tunai')">💵</button>
+                    <button type="button" class="pay-btn" id="btnQris" onclick="pilihMetode('QRIS')">📱</button>
+                </div>
+            </div>
+
+            <!-- Tombol Cetak Struk -->
+            <button type="button" class="btn-cetak" onclick="cetakStruk()">Cetak Struk</button>
+        </div>
+
+    </div>
+
+    <!-- Menghubungkan External JavaScript (Modul 9, 10, 11) -->
+    <script src="beranda2.js"></script>
+</body>
+</html>

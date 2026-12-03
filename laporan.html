@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penjualan</title>
+    <link rel="stylesheet" type="text/css" href="laporan.css">
+</head>
+<body>
+    
+    <!-- Container Utama 3 Kolom menggunakan CSS Grid (Modul 7) -->
+    <div class="main-container">
+
+        <!-- 1. SIDEBAR KIRI -->
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li>
+                    <a href="beranda.html" class="nav-item">
+                        <span class="nav-icon">📋</span>
+                        <span>Menu</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="laporan.html" class="nav-item active">
+                        <span class="nav-icon">🕒</span>
+                        <span>Laporan Penjualan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profil.html" class="nav-item">
+                        <span class="nav-icon">👤</span>
+                        <span>Profil</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Konten Utama Kanan -->
+        <div class="konten-utama">
+            <div class="Kanan">
+                <!-- Judul Halaman -->
+                <div class="header-judul">
+                    <button type="button" class="btn-kembali" onclick="tombolKembali()">&#10094;</button>
+                    <h1>Laporan Penjualan</h1>
+                </div>
+                <!-- Bagian Input Filter & Box Total Pendapatan -->
+                <div class="bagian-atas">
+                    <form name="formLaporan" class="form-filter">
+                        <table cellpadding="4" cellspacing="0">
+                            <tr>
+                                <td class="Tanggal"><b>Tanggal</b></td>
+                                <td class="titik-dua"><b>:</b></td>
+                                <td>
+                                    <input type="text" name="inputTanggal" id="inputTanggal" class="kotak-input" placeholder="Memilih Tanggal" value="20/09/2026" onchange="filterLaporan()">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="nama-kasir"><b>Nama Kasir</b></td>
+                                <td class="titik-dua"><b>:</b></td>
+                                <td>
+                                    <input type="text" name="inputKasir" id="inputKasir" class="kotak-input" placeholder="Masukkan Nama Kasir" onkeyup="filterLaporan()">
+                                </td>
+                            </tr>
+                        </table>
+                    </form>
+
+                    <div class="tabel-pendapatan">
+                        <p class="total-Pendapatan"><b>Total Pendapatan :</b></p>
+                        <div class="kotak-pendapatan">
+                            <span class="mata-uang">Rp.</span>
+                            <span class="nominal" id="totalPendapatan">13.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Tabel Laporan Penjualan -->
+                <div class="tabel-laporan">
+                    <!-- Header Tabel -->
+                    <table class="tabel-header" width="100%" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <th width="8%" align="left">NO</th>
+                            <th width="18%" align="left">Nama</th>
+                            <th width="16%" align="left">Tanggal</th>
+                            <th width="24%" align="left">Detail Pesanan</th>
+                            <th width="12%" align="left">Harga</th>
+                            <th width="10%" align="left">QYT</th>
+                            <th width="12%" align="left">Total</th>
+                        </tr>
+                    </table>
+
+                    <!-- Kumpulan Kotak Data (5 kotak per slide) -->
+                    <div id="daftarBaris">
+                        <!-- SLIDE 1 -->
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td width="8%"><b>0001</b></td>
+                                <td width="18%"><b>Nama Pembeli</b></td>
+                                <td width="16%"><b>20/09/2026</b></td>
+                                <td width="24%"><b>Jus Jambu</b></td>
+                                <td width="12%"><b>13.000</b></td>
+                                <td width="10%"><b>1</b></td>
+                                <td width="12%"><b>13.000</b></td>
+                            </tr>
+                        </table>
+
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td width="8%"></td>
+                                <td width="18%"></td>
+                                <td width="16%"></td>
+                                <td width="24%"></td>
+                                <td width="12%"></td>
+                                <td width="10%"></td>
+                                <td width="12%"></td>
+                            </tr>
+                        </table>
+
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                 <td width="8%"></td>
+                                <td width="18%"></td>
+                                <td width="16%"></td>
+                                <td width="24%"></td>
+                                <td width="12%"></td>
+                                <td width="10%"></td>
+                                <td width="12%"></td>
+                            </tr>
+                        </table>
+
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                 <td width="8%"></td>
+                                <td width="18%"></td>
+                                <td width="16%"></td>
+                                <td width="24%"></td>
+                                <td width="12%"></td>
+                                <td width="10%"></td>
+                                <td width="12%"></td>
+                            </tr>
+                        </table>
+
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                 <td width="8%"></td>
+                                <td width="18%"></td>
+                                <td width="16%"></td>
+                                <td width="24%"></td>
+                                <td width="12%"></td>
+                                <td width="10%"></td>
+                                <td width="12%"></td>
+                            </tr>
+                        </table>
+
+                        <!-- SLIDE 2 -->
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td width="8%"><b>0006</b></td>
+                                <td width="18%"><b>Pembeli Slide 2</b></td>
+                                <td width="16%"><b>20/09/2026</b></td>
+                                <td width="24%"><b>Jus Alpukat</b></td>
+                                <td width="12%"><b>15.000</b></td>
+                                <td width="10%"><b>1</b></td>
+                                <td width="12%"><b>15.000</b></td>
+                            </tr>
+                        </table>
+
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                 <td width="8%"></td>
+                                <td width="18%"></td>
+                                <td width="16%"></td>
+                                <td width="24%"></td>
+                                <td width="12%"></td>
+                                <td width="10%"></td>
+                                <td width="12%"></td>
+                            </tr>
+                        </table>
+
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td width="8%"></td>
+                                <td width="18%"></td>
+                                <td width="16%"></td>
+                                <td width="24%"></td>
+                                <td width="12%"></td>
+                                <td width="10%"></td>
+                                <td width="12%"></td>
+                            </tr>
+                        </table>
+
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                 <td width="8%"></td>
+                                <td width="18%"></td>
+                                <td width="16%"></td>
+                                <td width="24%"></td>
+                                <td width="12%"></td>
+                                <td width="10%"></td>
+                                <td width="12%"></td>
+                             </tr>
+                        </table>
+
+                        <table class="tabel-baris" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                 <td width="8%"></td>
+                                <td width="18%"></td>
+                                <td width="16%"></td>
+                                <td width="24%"></td>
+                                <td width="12%"></td>
+                                <td width="10%"></td>
+                                <td width="12%"></td>
+                             </tr>
+                        </table>
+                    </div>
+
+                    <!-- Navigasi Slide Per 5 Kotak -->
+                    <div class="navigasi-slide">
+                        <button type="button" class="btn-slide" id="btnPrev" onclick="gantiSlide(-1)">&#10094; Sebelumnya</button>
+                        <span class="info-slide" id="infoSlide">Slide 1 dari 2</span>
+                        <button type="button" class="btn-slide" id="btnNext" onclick="gantiSlide(1)">Selanjutnya &#10095;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="laporan.js"></script>
+</body>
+</html>

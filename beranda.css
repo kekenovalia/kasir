@@ -1,0 +1,232 @@
+/* Reset dasar sesuai Modul 7 & 8 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Layout Utama menggunakan Flexbox (sesuai class di HTML: .main-container) */
+.main-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= 1. SIDEBAR KIRI ================= */
+.sidebar {
+    width: 210px;
+    background-color: #c8234a;
+    padding-top: 90px;
+}
+.nav-list {
+    list-style-type: none;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Menu Aktif (Latar Putih, Teks Hitam) */
+.nav-item.active {
+    background-color: #ffffff;
+    color: #111111;
+    font-weight: bold;
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+
+/* --- KONTEN UTAMA KANAN --- */
+.main-content {
+    flex: 1;
+    padding: 35px 45px;
+}
+
+/* Header Atas */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.top-header h1 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    border: 3px solid #000000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #000000;
+    font-size: 26px;
+}
+
+/* Kotak Pencarian */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #333333;
+    border-radius: 8px;
+    padding: 8px 15px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    color: #333333;
+}
+
+.ikon-cari {
+    font-size: 22px;
+    color: #333333;
+    margin-left: 10px;
+}
+
+/* Banner Buah */
+.banner {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.banner img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+/* Tombol Filter Kategori */
+.kategori-wrapper {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.btn-kategori {
+    width: 82px;
+    height: 78px;
+    background-color: #f9b8c4;
+    border: 1.5px solid #333333;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-kategori:hover {
+    background-color: #f497a9;
+}
+
+/* Kategori aktif berwarna merah tua seperti tombol "Semua" */
+.btn-kategori.aktif {
+    background-color: #c82a54;
+    color: #ffffff;
+}
+
+.ikon-kat {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+/* Grid Kartu Menu 5 Kolom (Modul 7) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.card-jus {
+    border: 1.5px solid #c82a54;
+    border-radius: 10px;
+    padding: 12px 10px;
+    background-color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.card-jus:hover {
+    background-color: #fff5f7;
+}
+
+.card-jus img {
+    width: 100%;
+    height: 125px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.card-jus h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000000;
+    margin-bottom: 4px;
+}
+
+.card-jus p {
+    font-size: 14px;
+    font-weight: bold;
+    color: #111111;
+}
+
+/* Responsive Web Design untuk Tablet & HP (Modul 8) */
+@media only screen and (max-width: 1024px) {
+    .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media only screen and (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .jam-status {
+        margin-bottom: 10px;
+    }
+
+    .nav-menu {
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,221 @@
+/* Reset dasar sesuai Modul 7 & 8 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Layout Utama menggunakan Flexbox (sesuai class di HTML: .main-container) */
+.main-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= 1. SIDEBAR KIRI ================= */
+.sidebar {
+    width: 210px;
+    background-color: #c8234a;
+    padding-top: 90px;
+}
+.nav-list {
+    list-style-type: none;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Menu Aktif (Latar Putih, Teks Hitam) */
+.nav-item.active {
+    background-color: #ffffff;
+    color: #111111;
+    font-weight: bold;
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+/* Konten Utama Kanan */
+.konten-utama {
+    flex: 1;
+    padding: 25px 40px;
+}
+
+/* Pembatas lebar konten agar proporsional di layar desktop */
+.Kanan {
+    max-width: 920px;
+}
+
+/* Header Judul & Tombol Kembali */
+.header-judul {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.btn-kembali {
+    background-color: transparent;
+    border: none;
+    font-size: 20px;
+    margin-right: 14px;
+    cursor: pointer;
+    color: #000000;
+}
+
+.btn-kembali:hover {
+    color: #c92a56;
+}
+
+.header-judul h1 {
+    font-size: 26px;
+}
+
+/* Bagian Filter Input dan Box Total Pendapatan */
+.bagian-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-left: 28px;
+    margin-bottom: 18px;
+    gap: 15px;
+}
+
+.Tanggal,
+.nama-kasir {
+    font-size: 15px;
+    padding-right: 10px;
+}
+
+.titik-dua {
+    font-size: 15px;
+    padding-right: 8px;
+}
+
+.kotak-input {
+    width: 220px;
+    padding: 6px 14px;
+    border: 2px solid #c92a56;
+    border-radius: 16px;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Kotak Total Pendapatan */
+.tabel-pendapatan {
+    min-width: 250px;
+}
+
+.total-Pendapatan {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.kotak-pendapatan {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #c92a56;
+    border-radius: 12px;
+    padding: 7px 16px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Bagian Tabel Laporan (Ramping & Sejajar) */
+.tabel-laporan {
+    margin-left: 28px;
+}
+
+.tabel-header {
+    background-color: #d9d9d9;
+    border: 2px solid #c92a56;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    height: 36px;
+    table-layout: fixed;
+}
+
+.tabel-baris {
+    background-color: #d9d9d9;
+    border: 2px solid #c92a56;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    height: 40px;
+    table-layout: fixed;
+}
+
+.tabel-header th,
+.tabel-baris td {
+    padding: 0 14px;
+    vertical-align: middle;
+}
+
+/* Navigasi Slide Per 5 Kotak */
+.navigasi-slide {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.btn-slide {
+    background-color: #c92a56;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-slide:hover {
+    background-color: #a61f45;
+}
+
+.info-slide {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Responsif Layar Kecil (Modul 8) */
+@media only screen and (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding-top: 10px;
+    }
+
+    .fitur {
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .konten-utama {
+        padding: 15px;
+    }
+
+    .bagian-atas,
+    .tabel-laporan {
+        margin-left: 0;
+    }
+}

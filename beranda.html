@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Kedai Jus Bongsor</title>
+    <link rel="stylesheet" type="text/css" href="beranda.css">
+</head>
+<body>
+
+    <!-- Container Utama 3 Kolom menggunakan CSS Grid (Modul 7) -->
+    <div class="main-container">
+
+        <!-- 1. SIDEBAR KIRI -->
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li>
+                    <a href="beranda.html" class="nav-item active">
+                        <span class="nav-icon">📋</span>
+                        <span>Menu</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="laporan.html" class="nav-item">
+                        <span class="nav-icon">🕒</span>
+                        <span>Laporan Penjualan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profil.html" class="nav-item">
+                        <span class="nav-icon">👤</span>
+                        <span>Profil</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Konten Utama Kanan -->
+        <div class="main-content">
+            <!-- Header Sapaan & Ikon Profil -->
+            <div class="top-header">
+                <h1>Hi, Ana</h1>
+                <a href="profil.html" class="user-avatar" title="Profil Pengguna">&#128100;</a>
+            </div>
+
+            <!-- Kolom Pencarian -->
+            <div class="search-box">
+                <input type="text" id="inputCari" placeholder="Cari">
+                <span class="ikon-cari">&#128269;</span>
+            </div>
+
+            <!-- Banner Buah -->
+            <div class="banner">
+                <img src="background.jpeg" alt="Aneka Buah Segar">
+            </div>
+
+            <!-- Tombol Filter Kategori -->
+            <div class="kategori-wrapper">
+                <button type="button" class="btn-kategori aktif" id="btnSemua">
+                    <span class="ikon-kat">&#129380;</span>
+                    <span>Semua</span>
+                </button>
+                <button type="button" class="btn-kategori" id="btnOriginal">
+                    <span class="ikon-kat">&#129371;</span>
+                    <span>Original</span>
+                </button>
+                <button type="button" class="btn-kategori" id="btnPoligami">
+                    <span class="ikon-kat">&#127865;</span>
+                    <span>Poligami</span>
+                </button>
+            </div>
+
+            <!-- Daftar Kartu Menu Jus (Diisi otomatis lewat DOM JavaScript) -->
+            <div class="menu-grid" id="daftarMenu"></div>
+        </div>
+    </div>
+
+    <script src="beranda.js"></script>
+</body>
+</html>

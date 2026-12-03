@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Kasir</title>
+    <link rel="stylesheet" href="profil.css">
+</head>
+<body>
+   
+    <!-- Container Utama 3 Kolom menggunakan CSS Grid (Modul 7) -->
+    <div class="main-container">
+
+        <!-- 1. SIDEBAR KIRI -->
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li>
+                    <a href="beranda.html" class="nav-item">
+                        <span class="nav-icon">📋</span>
+                        <span>Menu</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="laporan.html" class="nav-item">
+                        <span class="nav-icon">🕒</span>
+                        <span>Laporan Penjualan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profil.html" class="nav-item active">
+                        <span class="nav-icon">👤</span>
+                        <span>Profil</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- KONTEN -->
+        <div class="konten">
+            <h1><a href="#" class="kembali">&lt;</a> Profil</h1>
+            <!-- Kartu Profil -->
+            <div class="kartu">
+                <div class="avatar" id="avatar1">
+                    <div class="kepala"></div>
+                    <div class="badan"></div>
+                </div>
+                <div class="info">
+                    <h2 id="namaKasir">Nama Kasir</h2>
+                    <h3 id="passwordKasir">Password Kasir</h3>
+                    <button class="link-btn" onclick="editProfil()">Edit Profil</button>
+                </div>
+            </div>
+            <!-- Kartu Foto -->
+            <div class="kartu">
+                <div class="avatar" id="avatar2">
+                    <div class="kepala"></div>
+                      <div class="badan"></div>
+                </div>
+                <div class="info foto">
+                    <button class="link-btn" onclick="editFoto()">Edit Foto</button>
+                </div>
+            </div>
+            <!-- Form -->
+            <form class="form-profil" onsubmit="return simpan()">
+                <div class="isian-kolom">
+                    <div class="isian">
+                        <label for="nama">Name :</label>
+                        <input type="text" id="nama" placeholder="Masukkan Nama">
+                    </div>
+                    <div class="isian">
+                        <label for="password">Password :</label>
+                        <input type="password" id="password" placeholder="Masukkan Password">
+                    </div>
+                </div>
+                <input type="submit" value="Selesai" class="btn-selesai">
+            </form>
+            <button class="btn-keluar" onclick="keluar()">Keluar</button>
+        </div>
+    </div>
+     <script src="profil.js"></script>
+</body>
+</html>
